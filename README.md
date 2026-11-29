@@ -26,24 +26,20 @@ Earlier use cases also explore autocomplete, voice input, trending searches and 
 
 ## System architecture
 
-The following diagram summarizes the **intended** search and indexing workflow, not an integrated running application.
+The [Domain Model](docs/design/domain-model.pdf) is the primary reference for the intended system architecture. It describes the core domain concepts, their responsibilities, associations and attributes, and illustrates how the components interact.
 
-```mermaid
-flowchart LR
-    W[Web sources] --> C[Crawler]
-    C --> I[Index database]
-    U[Guest or registered user] --> S[Search input handler]
-    S --> Q[Query processor]
-    I --> Q
-    Q --> H[Homepage maker]
-    H --> R[Search result list]
-```
+- **Search and presentation:** `QueryProcessor` retrieves relevant indexed content, while `HomepageMaker` formats the results for `SearchResultList`.
+- **Crawling and indexing:** `Crawler` retrieves web content and updates `IndexDatabase` according to the crawling schedule.
+- **Authentication and user management:** `Controller`, `LoginChecker`, `UserDatabase` and `UserCustomizations` coordinate access and account preferences.
+- **Administration:** `SystemSettings` represents crawling schedules, indexing settings and user access management.
 
-The broader domain model includes `Controller`, `LoginChecker`, `UserDatabase`, `UserCustomizations` and `SystemSettings` to separate authentication, user preferences and administration from search processing.
+[View the Domain Model (PDF)](docs/design/domain-model.pdf)
+
+These components describe the intended design, not an integrated running application.
 
 ### UML class diagram
 
-[![EduSearch UML class diagram](docs/design/classdiagram.webp)](docs/design/classdiagram.webp)
+[![EduSearch UML class diagram](docs/design/classdiagram.jpeg)](docs/design/classdiagram.jpeg)
 
 ## Design patterns and implementation status
 
@@ -84,14 +80,14 @@ The laboratory screenshots document manual Postman requests, including successfu
 | [Requirements Engineering](docs/requirements/requirements-engineering.pdf) | Initial requirements, UML use-case diagram and 11 textual use cases |
 | [Software Requirements Specification](docs/requirements/software-requirements-specification.pdf) | IEEE 830-based specification, 16 functional requirements, MoSCoW priorities and traceability matrix |
 | [Domain Model](docs/design/domain-model.pdf) | Domain concepts, responsibilities, associations and attributes |
-| [UML Class Diagram](docs/design/classdiagram.webp) | Object-oriented design and proposed design-pattern integration |
+| [UML Class Diagram](docs/design/classdiagram.jpeg) | Object-oriented design and proposed design-pattern integration |
 
 The SRS specifies quality targets including an average response time below eight seconds, at least 100 concurrent users and at least 99% availability. These are requirements, not measured performance results.
 
 ## Repository structure
 
 ```text
-EduSearch-System/
+EduSearch_System/
 ├── README.md
 ├── .gitignore
 ├── docs/
@@ -100,7 +96,7 @@ EduSearch-System/
 │   │   └── software-requirements-specification.pdf
 │   ├── design/
 │   │   ├── domain-model.pdf
-│   │   └── classdiagram.webp
+│   │   └── classdiagram.jpeg
 │   └── screenshots/
 ├── src/
 │   ├── observer/
